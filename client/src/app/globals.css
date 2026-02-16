@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", system-ui, sans-serif;
+  --color-bg-dark: #0A0C10;
+  --color-primary-blue: #3A8DFF;
+  --color-text-white: #FFFFFF;
+  --color-text-muted: #94A3B8;
+}
+
+@layer base {
+
+  html,
+  body {
+    background-color: #0A0C10 !important;
+    /* CSS seviyesinde zorunlu arka plan */
+    color: #FFFFFF;
+    @apply antialiased selection:bg-primary-blue/30;
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* --- V11 Modern Centered Standards --- */
+.container-centered {
+  @apply max-w-7xl mx-auto px-6 w-full flex flex-col items-center text-center;
+}
+
+.section-padding {
+  @apply py-24 md:py-32;
+}
+
+.btn-modern {
+  @apply bg-primary-blue hover:bg-blue-600 text-white font-bold px-10 py-4 rounded-2xl transition-all active:scale-95 shadow-xl shadow-blue-500/20;
+}
+
+.btn-modern-outline {
+  @apply border-2 border-white/10 hover:border-primary-blue hover:bg-primary-blue/5 text-white font-bold px-10 py-4 rounded-2xl transition-all;
+}
+
+/* Glass Effect */
+.glass-modern {
+  @apply bg-white/[0.03] backdrop-blur-2xl border border-white/5 rounded-3xl p-8 transition-all duration-500 hover:border-white/10;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0C10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A8DFF;
+}

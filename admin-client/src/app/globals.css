@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter", "Outfit", system-ui, sans-serif;
+    --color-bg-dark: #0A0C10;
+    --color-primary-blue: #3A8DFF;
+}
+
+:root {
+    --background: #0A0C10;
+    --foreground: #ffffff;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+}
+
+@utility glass-admin {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    border-radius: 2rem;
+    padding: 2rem;
+    transition-property: all;
+    transition-duration: 500ms;
+}
+
+@utility btn-admin {
+    background-color: rgb(37 99 235);
+    color: white;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-radius: 1rem;
+    transition-property: all;
+    transition-duration: 300ms;
+    box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 8px 10px -6px rgba(37, 99, 235, 0.1);
+}
+
+@utility btn-admin-hover {
+    background-color: rgb(59 130 246);
+}
+
+.btn-admin:hover {
+    @apply btn-admin-hover;
+}
+
+.btn-admin:active {
+    @apply scale-95;
+}
+
+@utility input-admin {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 0.875rem;
+    color: white;
+    transition-property: all;
+}
+
+.input-admin:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* Fallback for components using original names using plain CSS instead of @apply to avoid build checks */
+.glass-modern {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    border-radius: 2rem;
+    padding: 2rem;
+}
+
+.btn-modern {
+    background-color: rgb(37 99 235);
+    color: white;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+}
